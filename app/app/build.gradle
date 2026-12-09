@@ -1,0 +1,34 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.maxhayim.adblocking'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.maxhayim.adblocking'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '3.0.0-dragonball'
+    }
+
+    buildTypes {
+        debug {
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Sengaja tanpa dependensi eksternal: HTTP via HttpURLConnection,
+    // JSON via org.json bawaan Android. Build tetap ringan dan offline.
+}

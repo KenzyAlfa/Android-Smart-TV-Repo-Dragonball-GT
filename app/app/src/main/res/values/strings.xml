@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CleanYourTV</string>
+    <string name="title_config">Pengaturan Server</string>
+    <string name="title_wallpaper">Pilih Wallpaper</string>
+
+    <string name="no_server">Server belum diatur</string>
+    <string name="hint_setup">Buka Pengaturan Server untuk menghubungkan Pi-hole atau AdGuard Home.</string>
+    <string name="loading">Memuat…</string>
+    <string name="error_generic">Galat: %1$s</string>
+    <string name="server_pihole">Pi-hole — %1$s</string>
+    <string name="server_adguard">AdGuard Home — %1$s</string>
+    <string name="status_on">Blocking: AKTIF</string>
+    <string name="status_off">Blocking: DIJEDA</string>
+    <string name="pause">Jeda 5 menit</string>
+    <string name="resume">Lanjutkan blocking</string>
+    <string name="toast_paused">Blocking dijeda 5 menit.</string>
+    <string name="toast_resumed">Blocking dilanjutkan.</string>
+
+    <string name="label_queries">Query hari ini</string>
+    <string name="label_blocked">Diblokir</string>
+    <string name="label_percent">Persen diblokir</string>
+    <string name="btn_refresh">Refresh</string>
+    <string name="btn_config">Pengaturan Server</string>
+    <string name="btn_wallpaper">Wallpaper</string>
+
+    <string name="config_kind">Jenis server</string>
+    <string name="config_pihole">Pi-hole</string>
+    <string name="config_adguard">AdGuard Home</string>
+    <string name="config_url">Alamat server (contoh: 192.168.1.2)</string>
+    <string name="config_user">Username (AdGuard)</string>
+    <string name="config_password">Password / token API</string>
+    <string name="config_note">Tip: letakkan config.json di folder file eksternal aplikasi, lalu ketuk Impor. Berkas dihapus setelah dibaca.</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_import">Impor config.json</string>
+    <string name="btn_back">Kembali</string>
+    <string name="invalid_url">Alamat server tidak valid. Contoh: 192.168.1.2</string>
+    <string name="toast_saved">Pengaturan tersimpan.</string>
+    <string name="import_ok">config.json berhasil diimpor dan dihapus.</string>
+    <string name="import_missing">config.json tidak ditemukan di folder file aplikasi.</string>
+
+    <string name="wallpaper_default">Default (tanpa gambar)</string>
+    <string name="wallpaper_hint">Pilih gambar, lalu tekan OK. Wallpaper langsung diterapkan.</string>
+    <string name="toast_wallpaper_default">Wallpaper default dipakai.</string>
+    <string name="toast_wallpaper_system">Wallpaper perangkat diterapkan.</string>
+    <string name="toast_wallpaper_app_only">Wallpaper aplikasi diterapkan (wallpaper perangkat diblokir TV ini).</string>
+</resources>

@@ -10,6 +10,12 @@
         android:scaleType="centerCrop"
         android:src="@drawable/bg_default" />
 
+    <!-- Scrim gelap: teks form harus terbaca di atas wallpaper apa pun. -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/scrim" />
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -18,7 +24,9 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:background="@drawable/panel_background"
+            android:padding="24dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -64,8 +72,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:hint="@string/config_url"
+                android:background="@drawable/edit_background"
+                android:padding="12dp"
                 android:textColor="@color/text"
-                android:textColorHint="@color/muted"
+                android:textColorHint="@color/hint"
                 android:textSize="18sp"
                 android:inputType="textUri" />
 
@@ -75,8 +85,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:hint="@string/config_user"
+                android:background="@drawable/edit_background"
+                android:padding="12dp"
                 android:textColor="@color/text"
-                android:textColorHint="@color/muted"
+                android:textColorHint="@color/hint"
                 android:textSize="18sp"
                 android:inputType="text" />
 
@@ -86,8 +98,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:hint="@string/config_password"
+                android:background="@drawable/edit_background"
+                android:padding="12dp"
                 android:textColor="@color/text"
-                android:textColorHint="@color/muted"
+                android:textColorHint="@color/hint"
                 android:textSize="18sp"
                 android:inputType="textPassword" />
 
@@ -100,6 +114,7 @@
                 android:textSize="16sp"
                 android:textColor="@color/muted" />
 
+            <!-- Baris 1: aksi utama (dua tombol agar muat di HP landscape). -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -114,10 +129,25 @@
                     style="@style/TvButton" />
 
                 <Button
-                    android:id="@+id/btn_import"
+                    android:id="@+id/btn_skip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"
+                    android:text="@string/btn_skip"
+                    style="@style/TvButton" />
+            </LinearLayout>
+
+            <!-- Baris 2: aksi lain. -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_import"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="@string/btn_import"
                     style="@style/TvButton" />
 

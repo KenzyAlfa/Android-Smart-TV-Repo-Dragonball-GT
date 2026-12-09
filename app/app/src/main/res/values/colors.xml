@@ -7,4 +7,13 @@
     <color name="text">#FFFFFF</color>
     <color name="muted">#BBBBBB</color>
     <color name="stroke">#555566</color>
+    <!-- Scrim gelap di atas wallpaper agar teks selalu terbaca. -->
+    <color name="scrim">#B3000000</color>
+    <!-- Panel form di atas scrim (90% gelap). -->
+    <color name="panel">#E61A1A2E</color>
+    <!-- Latar isian form. -->
+    <color name="edit_bg">#FF2A2A3A</color>
+    <color name="edit_stroke">#888899</color>
+    <!-- Hint isian: lebih terang dari muted agar terbaca di atas panel. -->
+    <color name="hint">#E0E0E0</color>
 </resources>

@@ -37,17 +37,26 @@ public class ConfigActivity extends Activity {
         etPassword = findViewById(R.id.et_password);
         tvNote = findViewById(R.id.tv_note);
         Button btnSave = findViewById(R.id.btn_save);
+        Button btnSkip = findViewById(R.id.btn_skip);
         Button btnImport = findViewById(R.id.btn_import);
         Button btnBack = findViewById(R.id.btn_back);
 
-        fill(ConfigStore.load(this));
+        ConfigStore.Config loaded = ConfigStore.load(this);
+        fill(loaded);
+        // Pengaturan server opsional: tanpa server, jelaskan bahwa layar ini
+        // bisa dilewati dan arahkan fokus ke Lewati.
+        if (!loaded.complete()) {
+            tvNote.setText(getString(R.string.config_optional));
+            btnSkip.requestFocus();
+        } else {
+            btnSave.requestFocus();
+        }
 
         rgKind.setOnCheckedChangeListener((group, id) -> updateUserVisibility());
         btnSave.setOnClickListener(v -> save());
+        btnSkip.setOnClickListener(v -> finish());
         btnImport.setOnClickListener(v -> importPushed());
         btnBack.setOnClickListener(v -> finish());
-
-        btnSave.requestFocus();
     }
 
     private void fill(ConfigStore.Config cfg) {

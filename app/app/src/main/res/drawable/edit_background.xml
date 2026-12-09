@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Latar isian form: gelap solid dengan garis tepi agar kotak input
+     selalu terlihat di atas wallpaper apa pun. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FF2A2A3A" />
+    <corners android:radius="8dp" />
+    <stroke android:width="1dp" android:color="#888899" />
+</shape>

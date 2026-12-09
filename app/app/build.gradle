@@ -10,8 +10,8 @@ android {
         applicationId 'io.github.maxhayim.adblocking'
         minSdk 21
         targetSdk 34
-        versionCode 1
-        versionName '3.0.0-dragonball'
+        versionCode 2
+        versionName '3.0.1-dragonball'
     }
 
     buildTypes {

@@ -10,6 +10,12 @@
         android:scaleType="centerCrop"
         android:src="@drawable/bg_default" />
 
+    <!-- Scrim gelap: judul dan petunjuk harus terbaca di atas wallpaper apa pun. -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/scrim" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"

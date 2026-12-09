@@ -23,6 +23,7 @@ public class MainActivity extends Activity {
     private TextView tvPercent;
     private TextView tvMessage;
     private Button btnPause;
+    private Button btnWallpaper;
 
     private ConfigStore.Config cfg;
     private BlockerApi.Stats lastStats;
@@ -43,7 +44,7 @@ public class MainActivity extends Activity {
 
         Button btnRefresh = findViewById(R.id.btn_refresh);
         Button btnConfig = findViewById(R.id.btn_config);
-        Button btnWallpaper = findViewById(R.id.btn_wallpaper);
+        btnWallpaper = findViewById(R.id.btn_wallpaper);
 
         btnRefresh.setOnClickListener(v -> refresh());
         btnPause.setOnClickListener(v -> togglePause());
@@ -68,6 +69,9 @@ public class MainActivity extends Activity {
             tvPercent.setText("—");
             tvMessage.setText(getString(R.string.hint_setup));
             btnPause.setEnabled(false);
+            // Tanpa server, arahkan fokus ke pemilih wallpaper — itu yang
+            // paling dicari pengguna saat pertama membuka aplikasi.
+            btnWallpaper.requestFocus();
         } else {
             tvServer.setText(cfg.kind == BlockerApi.Kind.ADGUARD
                     ? getString(R.string.server_adguard, cfg.url)

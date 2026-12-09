@@ -32,8 +32,10 @@
     <string name="config_password">Password / token API</string>
     <string name="config_note">Tip: letakkan config.json di folder file eksternal aplikasi, lalu ketuk Impor. Berkas dihapus setelah dibaca.</string>
     <string name="btn_save">Simpan</string>
+    <string name="btn_skip">Lewati</string>
     <string name="btn_import">Impor config.json</string>
     <string name="btn_back">Kembali</string>
+    <string name="config_optional">Pengaturan server opsional. Ketuk Lewati untuk langsung ke dashboard — server bisa diatur kapan saja dari Pengaturan Server.</string>
     <string name="invalid_url">Alamat server tidak valid. Contoh: 192.168.1.2</string>
     <string name="toast_saved">Pengaturan tersimpan.</string>
     <string name="import_ok">config.json berhasil diimpor dan dihapus.</string>

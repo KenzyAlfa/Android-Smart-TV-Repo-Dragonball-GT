@@ -10,141 +10,162 @@
         android:scaleType="centerCrop"
         android:src="@drawable/bg_default" />
 
-    <LinearLayout
+    <!-- Scrim gelap: teks dashboard harus terbaca di atas wallpaper apa pun. -->
+    <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:padding="48dp">
+        android:background="@color/scrim" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            style="@style/TvTitle" />
-
-        <TextView
-            android:id="@+id/tv_server"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textSize="18sp"
-            android:textColor="@color/muted" />
-
-        <TextView
-            android:id="@+id/tv_status"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:textColor="@color/orange" />
+    <!-- ScrollView agar tidak ada tombol terpotong di layar HP landscape. -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:orientation="horizontal">
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="48dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                style="@style/TvTitle" />
+
+            <TextView
+                android:id="@+id/tv_server"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="18sp"
+                android:textColor="@color/muted" />
+
+            <TextView
+                android:id="@+id/tv_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/orange" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingLeft="24dp"
-                android:paddingRight="24dp">
-                <TextView
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/label_queries"
-                    style="@style/TvLabel" />
-                <TextView
-                    android:id="@+id/tv_queries"
+                    android:orientation="vertical"
+                    android:paddingLeft="24dp"
+                    android:paddingRight="24dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_queries"
+                        style="@style/TvLabel" />
+                    <TextView
+                        android:id="@+id/tv_queries"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/TvValue" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/TvValue" />
+                    android:orientation="vertical"
+                    android:paddingLeft="24dp"
+                    android:paddingRight="24dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_blocked"
+                        style="@style/TvLabel" />
+                    <TextView
+                        android:id="@+id/tv_blocked"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/TvValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="24dp"
+                    android:paddingRight="24dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_percent"
+                        style="@style/TvLabel" />
+                    <TextView
+                        android:id="@+id/tv_percent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/TvValue" />
+                </LinearLayout>
             </LinearLayout>
 
+            <TextView
+                android:id="@+id/tv_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textSize="16sp"
+                android:textColor="@color/muted" />
+
+            <!-- Baris 1: Refresh + Jeda (dua tombol agar muat di HP landscape). -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingLeft="24dp"
-                android:paddingRight="24dp">
-                <TextView
+                android:layout_marginTop="32dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_refresh"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/label_blocked"
-                    style="@style/TvLabel" />
-                <TextView
-                    android:id="@+id/tv_blocked"
+                    android:text="@string/btn_refresh"
+                    style="@style/TvButton" />
+
+                <Button
+                    android:id="@+id/btn_pause"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/TvValue" />
+                    android:layout_marginLeft="16dp"
+                    android:text="@string/pause"
+                    style="@style/TvButton" />
             </LinearLayout>
 
+            <!-- Baris 2: Pengaturan Server + Wallpaper. -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingLeft="24dp"
-                android:paddingRight="24dp">
-                <TextView
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_config"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/label_percent"
-                    style="@style/TvLabel" />
-                <TextView
-                    android:id="@+id/tv_percent"
+                    android:text="@string/btn_config"
+                    style="@style/TvButton" />
+
+                <Button
+                    android:id="@+id/btn_wallpaper"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/TvValue" />
+                    android:layout_marginLeft="16dp"
+                    android:text="@string/btn_wallpaper"
+                    style="@style/TvButton" />
             </LinearLayout>
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/tv_message"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:textSize="16sp"
-            android:textColor="@color/muted" />
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/btn_refresh"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/btn_refresh"
-                style="@style/TvButton" />
-
-            <Button
-                android:id="@+id/btn_pause"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="16dp"
-                android:text="@string/pause"
-                style="@style/TvButton" />
-
-            <Button
-                android:id="@+id/btn_config"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="16dp"
-                android:text="@string/btn_config"
-                style="@style/TvButton" />
-
-            <Button
-                android:id="@+id/btn_wallpaper"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="16dp"
-                android:text="@string/btn_wallpaper"
-                style="@style/TvButton" />
-        </LinearLayout>
-    </LinearLayout>
+    </ScrollView>
 </FrameLayout>
